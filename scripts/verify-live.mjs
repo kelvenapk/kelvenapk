@@ -35,7 +35,8 @@ async function verify() {
     if (canonical !== url.href) throw new Error(`${url}: invalid canonical`);
     if (!html.includes('Content-Security-Policy')) throw new Error(`${url}: missing CSP`);
     const scripts = [...html.matchAll(/<script[^>]+src="([^"]+)"/gi)];
-    if (route.interactive !== (scripts.length > 0)) throw new Error(`${url}: unexpected scripts`);
+    const hasScripts = scripts.length > 0;
+    if (route.interactive !== hasScripts) throw new Error(`${url}: unexpected scripts`);
     if (route.interactive && !html.includes('id="motion"')) {
       throw new Error(`${url}: missing motion control`);
     }

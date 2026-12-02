@@ -375,6 +375,7 @@ export class AmbientEngine {
     }
     const tone = color.map(Math.round).join(',');
     this.groups.forEach((group, index) => {
+      if (group.length === 0) return;
       const strength = index / 23;
       const radius = 0.48 + 1.6 * strength;
       context.fillStyle = `rgba(${tone},${0.045 + 0.65 * strength})`;
@@ -397,9 +398,15 @@ export class AmbientEngine {
     const [main, swash, tip] = this.signaturePaths;
     if (!main || !swash || !tip) return;
     if (mode === 2) {
-      main.style.strokeDashoffset = String(1 - smooth(local / 5.2));
-      swash.style.strokeDashoffset = String(1 - smooth((local - 4.1) / 1.8));
-      tip.style.strokeDashoffset = String(1 - smooth((local - 5.3) / 1.1));
+      const offsets = [
+        1 - smooth(local / 5.2),
+        1 - smooth((local - 4.1) / 1.8),
+        1 - smooth((local - 5.3) / 1.1),
+      ];
+      [main, swash, tip].forEach((path, index) => {
+        const offset = String(Math.round((offsets[index] ?? 1) * 1_000) / 1_000);
+        if (path.style.strokeDashoffset !== offset) path.style.strokeDashoffset = offset;
+      });
     } else if (main.style.strokeDashoffset !== '1') {
       for (const path of this.signaturePaths) path.style.strokeDashoffset = '1';
     }

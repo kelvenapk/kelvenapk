@@ -3,3 +3,12 @@
 *.jpg binary
 *.webp binary
 *.mp4 binary
+
+# Report the actual source languages; generated output is not source.
+*.astro linguist-language=Astro linguist-detectable=true
+*.ts linguist-language=TypeScript linguist-detectable=true
+*.css linguist-language=CSS linguist-detectable=true
+*.js linguist-language=JavaScript
+*.mjs linguist-language=JavaScript
+package-lock.json linguist-generated=true
+dist/** linguist-generated=true

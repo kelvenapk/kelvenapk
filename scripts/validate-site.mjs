@@ -88,8 +88,8 @@ const javascript = sizes
   .filter(({ name }) => name.endsWith('.js'))
   .reduce((sum, asset) => sum + asset.size, 0);
 const css = sizes.filter(({ name }) => name.endsWith('.css')).reduce((sum, asset) => sum + asset.size, 0);
-if (javascript > 50_000) throw new Error(`JavaScript budget exceeded: ${javascript} bytes`);
-if (css > 180_000) throw new Error(`CSS budget exceeded: ${css} bytes`);
+if (javascript > 35_000) throw new Error(`JavaScript budget exceeded: ${javascript} bytes`);
+if (css > 100_000) throw new Error(`CSS budget exceeded: ${css} bytes`);
 
 process.stdout.write(
   `Validated routes, links, SEO, sitemap and budgets (${javascript} B JS, ${css} B CSS).\n`,

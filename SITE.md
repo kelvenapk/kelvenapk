@@ -60,3 +60,7 @@ O build rejeita arquivos ocultos inesperados e links simbólicos. Após a public
 Em caso de regressão, reverta o commit responsável por um novo pull request. Mantenha GitHub Actions como origem do Pages.
 
 A página de privacidade compartilha o motor WebGL/Canvas dos portfólios, com controle Motion, progresso de leitura e navegação por seção. Seu script é independente do Spotify e não solicita serviços externos.
+
+## Revisão contínua
+
+O CI também roda semanalmente, sem publicar novamente. Os testes rejeitam resultados instáveis após tentativas, verificam o fallback do Spotify e confirmam que a privacidade não faz requisições externas. A CSP é comparada por diretivas completas e os scripts devem existir no build local. Os limites totais do build são 35 KB de JavaScript e 100 KB de CSS, antes da compressão de transporte. O Linguist identifica as extensões reais de código; arquivos gerados não entram na estatística.

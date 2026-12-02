@@ -6,6 +6,7 @@ export default defineConfig({
   testDir: './tests/e2e',
   fullyParallel: true,
   forbidOnly: isCI,
+  failOnFlakyTests: isCI,
   retries: isCI ? 2 : 0,
   workers: isCI ? 2 : '50%',
   reporter: isCI ? [['line'], ['html', { open: 'never' }]] : 'line',

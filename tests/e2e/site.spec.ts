@@ -127,3 +127,44 @@ test('privacy motion is enabled, pausable and keeps policy text visible', async 
   await motion.click();
   await expect(page.locator('body')).not.toHaveClass(/motion-off/);
 });
+
+test('privacy loads without third-party requests or runtime errors', async ({ page }) => {
+  const external: string[] = [];
+  const errors: string[] = [];
+  page.on('request', (request) => {
+    const url = new URL(request.url());
+    if (url.protocol.startsWith('http') && url.origin !== 'http://127.0.0.1:4321') {
+      external.push(url.origin);
+    }
+  });
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('privacy.html');
+  await page.locator('#motion').click();
+  await expect(page.locator('#responsavel')).toBeVisible();
+  expect(external).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
+test('Spotify shows a readable fallback if the provider fails', async ({ page }) => {
+  await page.route('https://spotify-recently-played.jeffreyca.workers.dev/**', (route) => route.abort());
+  await page.goto('index.html');
+  await page.locator('#motion').click();
+  await page.locator('#music-widget').scrollIntoViewIfNeeded();
+  await expect(page.locator('#music-fallback')).toBeVisible();
+  await expect(page.locator('#music-status')).toHaveText('Não foi possível carregar agora');
+});
+
+test('Spotify displays a valid image without an external script', async ({ page }) => {
+  await page.route('https://spotify-recently-played.jeffreyca.workers.dev/**', (route) =>
+    route.fulfill({
+      contentType: 'image/svg+xml',
+      body: '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="180"><rect width="480" height="180" fill="#101419"/></svg>',
+    }),
+  );
+  await page.goto('portfolio.html');
+  await page.locator('#motion').click();
+  await page.locator('#music-widget').scrollIntoViewIfNeeded();
+  await expect(page.locator('#spotify-recent')).toBeVisible();
+  await expect(page.locator('#spotify-recent')).toHaveJSProperty('naturalWidth', 480);
+  await expect(page.locator('#music-fallback')).toBeHidden();
+});

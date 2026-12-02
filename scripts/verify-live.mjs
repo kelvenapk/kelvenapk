@@ -6,7 +6,7 @@ const base = new URL('https://kelvenapk.github.io/kelvenapk/');
 const routes = [
   { path: '', interactive: true },
   { path: 'portfolio.html', interactive: true },
-  { path: 'privacy.html', interactive: false },
+  { path: 'privacy.html', interactive: true },
 ];
 
 async function get(url) {

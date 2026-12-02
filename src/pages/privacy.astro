@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import AmbientBackground from '../components/AmbientBackground.astro';
 import '../styles/pages/privacy.css';
 ---
 
@@ -8,12 +9,13 @@ import '../styles/pages/privacy.css';
   description="Política de privacidade dos portfólios de kelvenapk."
   canonical="https://kelvenapk.github.io/kelvenapk/privacy.html"
   ogDescription="Política de privacidade e segurança dos portfólios de kelvenapk."
-  interactive={false}
+  interactive={true}
 >
   <a class="skip" href="#conteudo">
     Ir para o conteúdo
   </a>
-  <div class="backdrop" aria-hidden="true"></div>
+  <AmbientBackground />
+  <div id="progress" aria-hidden="true"></div>
   <header class="wrap">
     <div class="nav">
       <a class="brand" href="./index.html">
@@ -26,6 +28,17 @@ import '../styles/pages/privacy.css';
         <a href="./index.html">Perfil pessoal</a>
         <a href="./portfolio.html">Portfólio ↗</a>
       </nav>
+      <button
+        type="button"
+        id="motion"
+        class="control"
+        aria-pressed="false"
+        aria-label="Motion on — Pausar movimento"
+        title="Pausar movimento"
+      >
+        <span class="motion-dot" aria-hidden="true"></span>
+        <span id="motion-label">Motion on</span>
+      </button>
     </div>
   </header>
   <main id="conteudo" class="wrap">
@@ -175,7 +188,7 @@ import '../styles/pages/privacy.css';
       <p>Designed to feel different</p>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 kelvenapk</span>
+      <span>© {new Date().getUTCFullYear()} kelvenapk</span>
       <nav aria-label="Links finais">
         <a href="./index.html">Perfil pessoal</a>
         <a href="./portfolio.html">Portfólio completo</a>
@@ -183,4 +196,5 @@ import '../styles/pages/privacy.css';
       </nav>
     </div>
   </footer>
+  <script src="../scripts/privacy.ts"></script>
 </BaseLayout>

@@ -113,3 +113,17 @@ test('Canvas fallback keeps the motion control functional', async ({ page }) => 
   await page.locator('#motion').click();
   await expect(page.locator('body')).toHaveClass(/motion-off/);
 });
+
+test('privacy motion is enabled, pausable and keeps policy text visible', async ({ page }) => {
+  await page.goto('privacy.html');
+  const motion = page.locator('#motion');
+  await expect(page.locator('#contours')).toBeVisible();
+  await expect(motion).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('body')).not.toHaveClass(/motion-off/);
+  await expect(page.locator('.toc a[aria-current="location"]')).toHaveCount(1);
+  await motion.click();
+  await expect(page.locator('body')).toHaveClass(/motion-off/);
+  await expect(page.locator('#responsavel')).toBeVisible();
+  await motion.click();
+  await expect(page.locator('body')).not.toHaveClass(/motion-off/);
+});

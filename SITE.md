@@ -58,3 +58,5 @@ As Actions são fixadas por SHA. Dependabot acompanha npm e GitHub Actions. Revi
 O build rejeita arquivos ocultos inesperados e links simbólicos. Após a publicação, a checagem smoke confirma as três páginas públicas, suas URLs canônicas, seus assets locais e a presença da política CSP. Ela não mede FPS, bateria ou equivalência visual.
 
 Em caso de regressão, reverta o commit responsável por um novo pull request. Mantenha GitHub Actions como origem do Pages.
+
+A página de privacidade compartilha o motor WebGL/Canvas dos portfólios, com controle Motion, progresso de leitura e navegação por seção. Seu script é independente do Spotify e não solicita serviços externos.

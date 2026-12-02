@@ -218,6 +218,8 @@ export class AmbientEngine {
       return null;
     }
     const program = gl.createProgram();
+    // WebGL can return null when allocation fails, despite the DOM type declaration.
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
     if (!program) {
       gl.deleteShader(vertexShader);
       gl.deleteShader(fragmentShader);
@@ -234,6 +236,8 @@ export class AmbientEngine {
     }
     gl.useProgram(program);
     const buffer = gl.createBuffer();
+    // Keep the fallback available when the graphics driver cannot allocate a buffer.
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
     if (!buffer) {
       gl.deleteProgram(program);
       return null;

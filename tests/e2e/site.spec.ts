@@ -98,6 +98,8 @@ test('privacy dialog opens and returns focus', async ({ page }) => {
 
 test('Canvas fallback keeps the motion control functional', async ({ page }) => {
   await page.addInitScript(() => {
+    // The original receiver is supplied explicitly through Reflect.apply below.
+    // eslint-disable-next-line @typescript-eslint/unbound-method
     const original = HTMLCanvasElement.prototype.getContext;
     Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', {
       value(this: HTMLCanvasElement, kind: string, ...args: unknown[]) {

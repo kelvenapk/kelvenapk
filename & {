@@ -1,0 +1,51 @@
+ .gitignore                             |    7 [32m+[m
+ .prettierignore                        |    7 [32m+[m
+ .prettierrc.json                       |   12 [32m+[m
+ 404.html                               |    2 [31m-[m
+ astro.config.ts                        |   18 [32m+[m
+ eslint.config.js                       |   42 [32m+[m
+ index.html                             |  802 [31m----[m
+ package-lock.json                      | 6995 [32m++++++++++++++++++++++++++++++++[m
+ package.json                           |   39 [32m+[m
+ playwright.config.ts                   |   34 [32m+[m
+ portfolio.html                         |  790 [31m----[m
+ privacy.html                           |    9 [31m-[m
+ .nojekyll => public/.nojekyll          |    0
+ public/assets/meu-baner.png            |  Bin [31m0[m -> [32m3014382[m bytes
+ security.txt => public/security.txt    |    0
+ {site => public}/sitemap.xml           |    0
+ scripts/validate-csp.mjs               |   41 [32m+[m
+ scripts/validate-site.mjs              |   81 [32m+[m
+ site/.nojekyll                         |    0
+ site/404.html                          |    2 [31m-[m
+ site/index.html                        |  802 [31m----[m
+ site/portfolio.html                    |  790 [31m----[m
+ site/privacy.html                      |    9 [31m-[m
+ site/security.txt                      |    5 [31m-[m
+ sitemap.xml                            |    6 [31m-[m
+ src/components/AmbientBackground.astro |   23 [32m+[m
+ src/components/IconSprite.astro        |   34 [32m+[m
+ src/components/MusicWidget.astro       |   53 [32m+[m
+ src/components/PrivacyDialog.astro     |   31 [32m+[m
+ src/data/site.ts                       |   13 [32m+[m
+ src/env.d.ts                           |    1 [32m+[m
+ src/layouts/BaseLayout.astro           |   60 [32m+[m
+ src/pages/404.astro                    |   24 [32m+[m
+ src/pages/index.astro                  |  371 [32m++[m
+ src/pages/portfolio.astro              |  972 [32m+++++[m
+ src/pages/privacy.astro                |  186 [32m+[m
+ src/scripts/ambient-engine.ts          |  424 [32m++[m
+ src/scripts/ambient-math.ts            |   23 [32m+[m
+ src/scripts/dom.ts                     |   13 [32m+[m
+ src/scripts/site.ts                    |  325 [32m++[m
+ src/scripts/spotify.ts                 |  110 [32m+[m
+ src/styles/pages/not-found.css         |   72 [32m+[m
+ src/styles/pages/portfolio.css         | 2494 [32m++++++++++++[m
+ src/styles/pages/privacy.css           |  321 [32m++[m
+ src/styles/pages/profile.css           | 1967 [32m+++++++++[m
+ src/styles/utilities.css               |   14 [32m+[m
+ tests/e2e/site.spec.ts                 |   80 [32m+[m
+ tests/unit/ambient-math.test.ts        |   33 [32m+[m
+ tsconfig.json                          |   13 [32m+[m
+ vitest.config.ts                       |   19 [32m+[m
+ 50 files changed, 14952 insertions(+), 3217 deletions(-)

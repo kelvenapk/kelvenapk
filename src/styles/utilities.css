@@ -1,0 +1,14 @@
+.icon-sprite {
+  position: absolute;
+  overflow: hidden;
+}
+
+.delay-100 {
+  --delay: 100ms;
+}
+.delay-160 {
+  --delay: 160ms;
+}
+.delay-210 {
+  --delay: 210ms;
+}

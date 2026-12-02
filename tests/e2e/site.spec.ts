@@ -168,3 +168,22 @@ test('Spotify displays a valid image without an external script', async ({ page 
   await expect(page.locator('#spotify-recent')).toHaveJSProperty('naturalWidth', 480);
   await expect(page.locator('#music-fallback')).toBeHidden();
 });
+
+test('paused motion does not recreate an unchanged canvas on resize', async ({ page }) => {
+  await page.goto('privacy.html');
+  await page.locator('#motion').click();
+  const mutations = await page.evaluate(async () => {
+    const canvas = document.querySelector<HTMLCanvasElement>('#contours');
+    if (!canvas) throw new Error('Canvas missing');
+    let changes = 0;
+    const observer = new MutationObserver((records) => {
+      changes += records.length;
+    });
+    observer.observe(canvas, { attributes: true, attributeFilter: ['width', 'height'] });
+    window.dispatchEvent(new Event('resize'));
+    await new Promise<void>((resolve) => window.setTimeout(resolve, 250));
+    observer.disconnect();
+    return changes;
+  });
+  expect(mutations).toBe(0);
+});

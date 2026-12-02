@@ -33,6 +33,7 @@ export class AmbientEngine {
   private width = 1;
   private height = 1;
   private dpr = 1;
+  private geometryKey = '';
   private elapsed = 0;
   private previous = 0;
   private frameId = 0;
@@ -118,37 +119,51 @@ export class AmbientEngine {
   }
 
   resize(): void {
-    this.width = Math.max(1, window.innerWidth);
-    this.height = Math.max(1, window.innerHeight);
-    this.dpr = calculateDpr(
-      this.width,
-      this.height,
-      window.devicePixelRatio,
-      Boolean(this.gpu),
-      this.quality,
-    );
-    this.canvas.width = Math.round(this.width * this.dpr);
-    this.canvas.height = Math.round(this.height * this.dpr);
-    const budget = calculatePointBudget(this.width, Boolean(this.gpu), this.quality);
-    const step = Math.max(this.width < 600 ? 5.5 : 7, Math.sqrt((this.width * this.height) / budget));
+    const width = Math.max(1, window.innerWidth);
+    const height = Math.max(1, window.innerHeight);
+    const gpu = Boolean(this.gpu);
+    const dpr = calculateDpr(width, height, window.devicePixelRatio, gpu, this.quality);
+    const key = `${width}:${height}:${dpr}:${gpu}:${this.quality}`;
+    if (key === this.geometryKey) return;
+    this.geometryKey = key;
+    this.width = width;
+    this.height = height;
+    this.dpr = dpr;
+    const pixelWidth = Math.round(width * dpr);
+    const pixelHeight = Math.round(height * dpr);
+    if (this.canvas.width !== pixelWidth) this.canvas.width = pixelWidth;
+    if (this.canvas.height !== pixelHeight) this.canvas.height = pixelHeight;
+    const budget = calculatePointBudget(width, gpu, this.quality);
+    const step = Math.max(width < 600 ? 5.5 : 7, Math.sqrt((width * height) / budget));
     this.points = [];
-    for (let y = step / 2; y < this.height; y += step) {
-      for (let x = step / 2; x < this.width; x += step) this.points.push([x, y]);
-    }
 
     if (this.gpu) {
       const { gl, buffer } = this.gpu;
+      const columns = Math.max(0, Math.ceil((width - step / 2) / step));
+      const rows = Math.max(0, Math.ceil((height - step / 2) / step));
+      const vertices = new Float32Array(columns * rows * 2);
+      let index = 0;
+      for (let row = 0; row < rows; row += 1) {
+        for (let column = 0; column < columns; column += 1) {
+          vertices[index++] = step / 2 + column * step;
+          vertices[index++] = step / 2 + row * step;
+        }
+      }
       gl.viewport(0, 0, this.canvas.width, this.canvas.height);
       gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(this.points.flat()), gl.STATIC_DRAW);
-      this.gpu.count = this.points.length;
+      gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
+      this.gpu.count = vertices.length / 2;
     } else {
-      this.context?.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+      for (let y = step / 2; y < height; y += step) {
+        for (let x = step / 2; x < width; x += step) this.points.push([x, y]);
+      }
+      this.context?.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     this.paint(this.elapsed);
   }
 
   private useCanvasFallback(): void {
+    this.geometryKey = '';
     const replacement = this.canvas.cloneNode(false) as HTMLCanvasElement;
     this.canvas.replaceWith(replacement);
     this.canvas = replacement;

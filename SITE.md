@@ -64,3 +64,7 @@ A página de privacidade compartilha o motor WebGL/Canvas dos portfólios, com c
 ## Revisão contínua
 
 O CI também roda semanalmente, sem publicar novamente. Os testes rejeitam resultados instáveis após tentativas, verificam o fallback do Spotify e confirmam que a privacidade não faz requisições externas. A CSP é comparada por diretivas completas e os scripts devem existir no build local. Os limites totais do build são 35 KB de JavaScript e 100 KB de CSS, antes da compressão de transporte. O Linguist identifica as extensões reais de código; arquivos gerados não entram na estatística.
+
+## Desempenho mobile
+
+O motor mantém a mesma paleta, fórmulas, cadência e qualidade adaptativa. A geometria não é reconstruída em eventos de resize sem mudança real de dimensões, DPR ou qualidade. O WebGL recebe coordenadas diretamente em um Float32Array, sem manter os pontos do Canvas em memória. Os indicadores de navegação evitam escritas DOM redundantes. Nenhuma alteração de layout, CSS ou componentes visuais é necessária. Os testes em dispositivos emulados verificam comportamento, não ganhos físicos de FPS, temperatura ou bateria.

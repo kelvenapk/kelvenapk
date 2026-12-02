@@ -165,14 +165,14 @@ function setupScrollState(): void {
   const header = required<HTMLElement>('.header');
   const progress = required<HTMLElement>('#progress');
   let queued = false;
+  let previousSection: string | undefined;
+  let previousOffset = '';
+  let previousProgress = '';
 
   const update = (): void => {
     queued = false;
     const range = document.documentElement.scrollHeight - window.innerHeight;
     const position = Math.max(0, window.scrollY);
-    document.body.classList.toggle('scrolled', position > 28);
-    document.documentElement.style.setProperty('--scroll-offset', `${Math.min(position, 1_200) * 0.035}px`);
-    progress.style.transform = `scaleX(${range > 0 ? Math.min(1, position / range) : 0})`;
     const offset = header.getBoundingClientRect().height + window.innerHeight * 0.17;
     let current = '';
     for (const section of sections) {
@@ -180,9 +180,23 @@ function setupScrollState(): void {
     }
     const last = sections.at(-1);
     if (last && range > 0 && position >= range - 5) current = last.id;
-    for (const link of links) {
-      if (link.hash === `#${current}`) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
+    document.body.classList.toggle('scrolled', position > 28);
+    const scrollOffset = `${Math.min(position, 1_200) * 0.035}px`;
+    if (scrollOffset !== previousOffset) {
+      document.documentElement.style.setProperty('--scroll-offset', scrollOffset);
+      previousOffset = scrollOffset;
+    }
+    const progressValue = `scaleX(${range > 0 ? Math.min(1, position / range) : 0})`;
+    if (progressValue !== previousProgress) {
+      progress.style.transform = progressValue;
+      previousProgress = progressValue;
+    }
+    if (current !== previousSection) {
+      for (const link of links) {
+        if (link.hash === `#${current}`) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+      previousSection = current;
     }
   };
   const queueUpdate = (): void => {

@@ -14,6 +14,8 @@ const engine = new AmbientEngine(
 
 let motionOff = false;
 let scrollQueued = false;
+let previousSection: string | undefined;
+let previousProgress = '';
 
 function applyMotion(off: boolean): void {
   motionOff = off;
@@ -33,7 +35,6 @@ function updateScroll(): void {
   scrollQueued = false;
   const position = Math.max(0, window.scrollY);
   const range = document.documentElement.scrollHeight - window.innerHeight;
-  progress.style.transform = `scaleX(${range > 0 ? Math.min(1, position / range) : 0})`;
   const offset = header.getBoundingClientRect().bottom + window.innerHeight * 0.17;
   let current = sections[0]?.id ?? '';
   for (const section of sections) {
@@ -41,9 +42,17 @@ function updateScroll(): void {
   }
   const last = sections.at(-1);
   if (last && range > 0 && position >= range - 5) current = last.id;
-  for (const link of links) {
-    if (link.hash === `#${current}`) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
+  const progressValue = `scaleX(${range > 0 ? Math.min(1, position / range) : 0})`;
+  if (progressValue !== previousProgress) {
+    progress.style.transform = progressValue;
+    previousProgress = progressValue;
+  }
+  if (current !== previousSection) {
+    for (const link of links) {
+      if (link.hash === `#${current}`) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+    previousSection = current;
   }
 }
 

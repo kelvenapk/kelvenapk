@@ -5,3 +5,10 @@ coverage/
 playwright-report/
 test-results/
 *.log
+
+.env
+.env.*
+!.env.example
+*.local
+.DS_Store
+Thumbs.db

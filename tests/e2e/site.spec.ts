@@ -78,3 +78,36 @@ test('all local links resolve', async ({ page, request }) => {
     }
   }
 });
+
+test('motion remains enabled with reduced-motion preference', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('index.html');
+  await expect(page.locator('#motion')).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('body')).not.toHaveClass(/motion-off/);
+});
+
+test('privacy dialog opens and returns focus', async ({ page }) => {
+  await page.goto('index.html');
+  const link = page.locator('#privacy-open');
+  await link.click();
+  await expect(page.locator('#privacy')).toBeVisible();
+  await page.locator('#privacy-close').click();
+  await expect(page.locator('#privacy')).not.toBeVisible();
+  await expect(link).toBeFocused();
+});
+
+test('Canvas fallback keeps the motion control functional', async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', {
+      value(this: HTMLCanvasElement, kind: string, ...args: unknown[]) {
+        if (kind === 'webgl' || kind === 'webgl2') return null;
+        return Reflect.apply(original, this, [kind, ...args]) as unknown;
+      },
+    });
+  });
+  await page.goto('index.html');
+  await expect(page.locator('#contours')).toBeVisible();
+  await page.locator('#motion').click();
+  await expect(page.locator('body')).toHaveClass(/motion-off/);
+});

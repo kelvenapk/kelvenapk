@@ -1,3 +1,5 @@
+import { calculateDpr, calculatePointBudget, mix, smooth } from './ambient-math';
+
 type Point = readonly [number, number];
 type UniformName = 'size' | 'pointer' | 't' | 'seed' | 'mode' | 'next' | 'blend' | 'dpr' | 'color';
 
@@ -59,7 +61,7 @@ export class AmbientEngine {
     } catch {
       this.gpu = null;
     }
-    if (!this.gpu) this.context = this.canvas.getContext('2d', { alpha: true });
+    if (!this.gpu) this.useCanvasFallback();
   }
 
   bind(): void {
@@ -146,6 +148,13 @@ export class AmbientEngine {
     this.paint(this.elapsed);
   }
 
+  private useCanvasFallback(): void {
+    const replacement = this.canvas.cloneNode(false) as HTMLCanvasElement;
+    this.canvas.replaceWith(replacement);
+    this.canvas = replacement;
+    this.context = replacement.getContext('2d', { alpha: true });
+  }
+
   private createGpuRenderer(): GpuRenderer | null {
     const gl = this.canvas.getContext('webgl', {
       alpha: true,
@@ -203,16 +212,32 @@ export class AmbientEngine {
     };
     const vertexShader = compile(gl.VERTEX_SHADER, vertex);
     const fragmentShader = compile(gl.FRAGMENT_SHADER, fragment);
-    if (!vertexShader || !fragmentShader) return null;
+    if (!vertexShader || !fragmentShader) {
+      if (vertexShader) gl.deleteShader(vertexShader);
+      if (fragmentShader) gl.deleteShader(fragmentShader);
+      return null;
+    }
     const program = gl.createProgram();
+    if (!program) {
+      gl.deleteShader(vertexShader);
+      gl.deleteShader(fragmentShader);
+      return null;
+    }
     gl.attachShader(program, vertexShader);
     gl.attachShader(program, fragmentShader);
     gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
     gl.deleteShader(vertexShader);
     gl.deleteShader(fragmentShader);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      gl.deleteProgram(program);
+      return null;
+    }
     gl.useProgram(program);
     const buffer = gl.createBuffer();
+    if (!buffer) {
+      gl.deleteProgram(program);
+      return null;
+    }
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
     const position = gl.getAttribLocation(program, 'a_point');
     gl.enableVertexAttribArray(position);
@@ -242,11 +267,8 @@ export class AmbientEngine {
   private handleContextLoss(event: Event): void {
     event.preventDefault();
     this.stop();
-    const replacement = this.canvas.cloneNode(false) as HTMLCanvasElement;
-    this.canvas.replaceWith(replacement);
-    this.canvas = replacement;
     this.gpu = null;
-    this.context = replacement.getContext('2d', { alpha: true });
+    this.useCanvasFallback();
     this.resize();
     this.start();
   }
@@ -421,4 +443,3 @@ export class AmbientEngine {
     this.resize();
   }
 }
-import { calculateDpr, calculatePointBudget, mix, smooth } from './ambient-math';

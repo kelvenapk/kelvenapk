@@ -58,6 +58,7 @@ export class SpotifyWidget {
       this.status.textContent = 'Última atividade disponível';
       return;
     }
+    this.image.removeAttribute('loading');
     this.image.hidden = true;
     this.fallback.hidden = false;
     this.status.textContent = 'Não foi possível carregar agora';
@@ -92,7 +93,6 @@ export class SpotifyWidget {
         this.image.replaceWith(next);
         this.image = next;
         this.bindImage(next);
-        this.loaded();
       } else {
         next.removeAttribute('src');
         this.failed();

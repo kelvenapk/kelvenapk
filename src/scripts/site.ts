@@ -279,7 +279,7 @@ function setupPrivacyDialog(): void {
   const dialog = required<HTMLDialogElement>('#privacy');
   const open = required<HTMLAnchorElement>('#privacy-open');
   open.addEventListener('click', (event) => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || typeof dialog.showModal !== 'function') return;
     event.preventDefault();
     dialog.showModal();
   });
@@ -300,6 +300,7 @@ function setupImageFallbacks(): void {
   }
 }
 
+engine.setVisible(!document.hidden);
 engine.bind();
 setupVideo();
 setupSurfacePointer();

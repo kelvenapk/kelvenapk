@@ -7,6 +7,7 @@ export default defineConfig({
   build: {
     format: 'file',
     assets: '_assets',
+    inlineStylesheets: 'never',
   },
   compressHTML: true,
   vite: {

@@ -2,6 +2,7 @@ import { required } from './dom';
 
 const REFRESH_INTERVAL_MS = 90_000;
 const LOAD_TIMEOUT_MS = 20_000;
+const RETRY_INTERVAL_MS = 15_000;
 
 export class SpotifyWidget {
   private image: HTMLImageElement;
@@ -51,6 +52,8 @@ export class SpotifyWidget {
     this.image.hidden = false;
     this.fallback.hidden = true;
     this.status.textContent = '';
+    this.lastRefresh = Date.now();
+    this.schedule();
   }
 
   private failed(): void {
@@ -62,13 +65,15 @@ export class SpotifyWidget {
     this.image.hidden = true;
     this.fallback.hidden = false;
     this.status.textContent = 'Não foi possível carregar agora';
+    this.schedule();
   }
 
   private schedule(): void {
     window.clearTimeout(this.timer);
     if (!this.visible || document.hidden || this.pending) return;
     const elapsed = Date.now() - this.lastRefresh;
-    this.timer = window.setTimeout(() => this.refresh(), Math.max(1_000, REFRESH_INTERVAL_MS - elapsed));
+    const interval = this.hasValidImage ? REFRESH_INTERVAL_MS : RETRY_INTERVAL_MS;
+    this.timer = window.setTimeout(() => this.refresh(), Math.max(1_000, interval - elapsed));
   }
 
   private refresh(): void {

@@ -135,13 +135,24 @@ function applyMotion(off: boolean): void {
 
 function setupSurfacePointer(): void {
   for (const element of all<HTMLElement>('.surface, .portrait, .button')) {
+    let queued = false;
+    let clientX = 0;
+    let clientY = 0;
     element.addEventListener(
       'pointermove',
       (event) => {
         if (motionOff || event.pointerType === 'touch') return;
-        const bounds = element.getBoundingClientRect();
-        element.style.setProperty('--mx', `${Math.round(event.clientX - bounds.left)}px`);
-        element.style.setProperty('--my', `${Math.round(event.clientY - bounds.top)}px`);
+        clientX = event.clientX;
+        clientY = event.clientY;
+        if (queued) return;
+        queued = true;
+        window.requestAnimationFrame(() => {
+          queued = false;
+          if (motionOff || document.hidden) return;
+          const bounds = element.getBoundingClientRect();
+          element.style.setProperty('--mx', `${Math.round(clientX - bounds.left)}px`);
+          element.style.setProperty('--my', `${Math.round(clientY - bounds.top)}px`);
+        });
       },
       { passive: true },
     );

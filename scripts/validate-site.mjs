@@ -16,6 +16,21 @@ const required = [
 await Promise.all(required.map((name) => access(path.join(dist, name))));
 if ((await readFile(path.join(dist, '.nojekyll'))).length !== 0) throw new Error('.nojekyll must be empty');
 
+async function inspectDirectory(directory) {
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const filename = path.join(directory, entry.name);
+    const relative = path.relative(dist, filename);
+    if (entry.name.startsWith('.') && relative !== '.nojekyll') {
+      throw new Error(`Unexpected hidden path: ${relative}`);
+    }
+    if (entry.isSymbolicLink()) throw new Error(`Symlink in build: ${relative}`);
+    if (entry.isDirectory()) await inspectDirectory(filename);
+    else if (!entry.isFile()) throw new Error(`Unexpected file type: ${relative}`);
+  }
+}
+
+await inspectDirectory(dist);
+
 const expectedCanonicals = new Map([
   ['index.html', 'https://kelvenapk.github.io/kelvenapk/'],
   ['portfolio.html', 'https://kelvenapk.github.io/kelvenapk/portfolio.html'],
@@ -42,7 +57,7 @@ for (const name of required.filter((entry) => entry.endsWith('.html'))) {
   }
 }
 
-for (const name of expectedCanonicals.keys()) {
+for (const name of pageIds.keys()) {
   const source = await readFile(path.join(dist, name), 'utf8');
   for (const match of source.matchAll(/href="([^"]+)"/gi)) {
     const href = (match[1] ?? '').replaceAll('&amp;', '&');

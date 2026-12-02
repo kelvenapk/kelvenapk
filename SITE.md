@@ -31,9 +31,9 @@ A validação inclui formatação, lint, tipagem, testes unitários, build, CSP,
 
 ## Publicação
 
-Em Settings → Pages, mantenha Source = GitHub Actions e HTTPS habilitado. O workflow valida a migração na branch e nos pull requests; somente a main publica o conteúdo de `dist/`. Não versione o build. O marcador `public/.nojekyll` é copiado para dist. Mantenha os endereços /kelvenapk/, /kelvenapk/portfolio.html e /kelvenapk/privacy.html.
+Em Settings → Pages, mantenha Source = GitHub Actions e HTTPS habilitado. O workflow valida os pull requests e os pushes na main; somente a main publica o conteúdo de `dist/`. Não versione o build. O marcador `public/.nojekyll` é copiado para dist. Mantenha os endereços /kelvenapk/, /kelvenapk/portfolio.html e /kelvenapk/privacy.html.
 
-O README do perfil usa `assets/meu-baner.png`. A cópia em public é usada pelo site, quando referenciada.
+O README do perfil usa `assets/meu-baner.png`. O banner é exclusivo do perfil GitHub e não precisa ser duplicado na pasta publicada.
 
 ## Motion e mídia
 
@@ -46,3 +46,15 @@ Para ativar o vídeo opcional, coloque edit.mp4 em public e configure videoUrl e
 O site é estático, sem autenticação, analytics ou chaves de API. A CSP permite scripts e folhas de estilo próprios, restringe imagens externas e bloqueia conexões de API. A política é validada no build e nos testes de navegador. O arquivo security.txt é informativo no caminho do projeto; a descoberta padronizada depende do domínio raiz.
 
 As Actions são fixadas por SHA. Dependabot acompanha npm e GitHub Actions. Revise atualizações e não faça merge com falhas de CI. O GitHub Pages não permite controlar livremente cabeçalhos de resposta, WAF e rate limiting.
+
+## Fluxo de manutenção
+
+1. Crie uma branch a partir da main atualizada.
+2. Faça alterações em src, public, scripts ou tests.
+3. Execute a validação local e abra um pull request.
+4. Revise o resultado do CI e use squash merge quando apropriado.
+5. Confira o deploy e a checagem dos endereços públicos na etapa smoke.
+
+O build rejeita arquivos ocultos inesperados e links simbólicos. Após a publicação, a checagem smoke confirma as três páginas públicas, suas URLs canônicas, seus assets locais e a presença da política CSP. Ela não mede FPS, bateria ou equivalência visual.
+
+Em caso de regressão, reverta o commit responsável por um novo pull request. Mantenha GitHub Actions como origem do Pages.

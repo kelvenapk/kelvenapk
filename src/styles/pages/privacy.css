@@ -274,7 +274,9 @@ header {
 .policy-card:target,
 .policy-card:hover {
   border-color: rgba(var(--tone), 0.55);
-  box-shadow: inset 0 1px 0 #ffffff0d, 0 8px 25px #0002;
+  box-shadow:
+    inset 0 1px 0 #ffffff0d,
+    0 8px 25px #0002;
 }
 .policy-card h2 {
   font-size: 19px;

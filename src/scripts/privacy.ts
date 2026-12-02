@@ -20,7 +20,10 @@ function applyMotion(off: boolean): void {
   document.documentElement.classList.toggle('motion-off', off);
   document.body.classList.toggle('motion-off', off);
   motionButton.setAttribute('aria-pressed', String(off));
-  motionButton.setAttribute('aria-label', off ? 'Motion off — Ativar movimento' : 'Motion on — Pausar movimento');
+  motionButton.setAttribute(
+    'aria-label',
+    off ? 'Motion off — Ativar movimento' : 'Motion on — Pausar movimento',
+  );
   motionButton.title = off ? 'Ativar movimento' : 'Pausar movimento';
   motionLabel.textContent = off ? 'Motion off' : 'Motion on';
   engine.setEnabled(!off);

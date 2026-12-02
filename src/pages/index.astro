@@ -1,0 +1,371 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import IconSprite from '../components/IconSprite.astro';
+import AmbientBackground from '../components/AmbientBackground.astro';
+import MusicWidget from '../components/MusicWidget.astro';
+import PrivacyDialog from '../components/PrivacyDialog.astro';
+import '../styles/pages/profile.css';
+---
+
+<BaseLayout
+  title="kelvenapk — Perfil pessoal"
+  description="Perfil pessoal de kelvenapk: desenvolvimento, design, edição de vídeo, projetos e redes sociais."
+  canonical="https://kelvenapk.github.io/kelvenapk/"
+  ogDescription="Desenvolvimento, design, edição de vídeo, projetos e redes sociais."
+  interactive={true}
+>
+  <a class="skip" href="#conteudo">
+    Ir para o conteúdo
+  </a>
+  <IconSprite />
+  <AmbientBackground />
+  <div id="progress" aria-hidden="true"></div>
+  <header class="header wrap">
+    <div class="nav">
+      <a class="brand" href="#inicio">
+        <span class="brand-mark" aria-hidden="true">
+          k
+        </span>
+        kelvenapk
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#links">Links</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#edits">Edits</a>
+        <a class="page-switch" href="./portfolio.html">
+          Portfólio ↗
+        </a>
+      </nav>
+      <div class="controls">
+        <button
+          type="button"
+          id="motion"
+          class="control"
+          aria-pressed="false"
+          aria-label="Motion on — Pausar movimento"
+          title="Pausar movimento"
+        >
+          <span class="motion-dot" aria-hidden="true"></span>
+          <span id="motion-label">Motion on</span>
+        </button>
+        <button
+          type="button"
+          id="share"
+          class="control"
+          aria-label="Compartilhar página"
+          title="Compartilhar página"
+        >
+          <svg class="ico" aria-hidden="true">
+            <use href="#i-share" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="conteudo" class="wrap">
+    <section id="inicio" class="hero" aria-label="Apresentação">
+      <div>
+        <div class="micro kicker enter">Portfólio pessoal</div>
+        <h1>kelvenapk</h1>
+        <p class="roles enter delay-100">developer · video editor · web designer</p>
+        <p class="intro enter delay-160">
+          Desenvolvimento, design e edição de vídeo. Aqui você encontra meus projetos, trabalhos criativos e
+          redes sociais.
+        </p>
+        <div class="actions enter delay-210">
+          <a class="button primary" href="#links">
+            Meus links{' '}
+            <svg class="ico" aria-hidden="true">
+              <use href="#i-down" />
+            </svg>
+          </a>
+          <a class="button" href="./portfolio.html">
+            Portfólio completo{' '}
+            <svg class="ico" aria-hidden="true">
+              <use href="#i-arrow" />
+            </svg>
+          </a>
+        </div>
+      </div>
+      <figure class="portrait enter">
+        <div class="portrait-frame">
+          <span class="portrait-fallback" aria-hidden="true">
+            k
+          </span>
+          <img
+            id="avatar"
+            src="https://avatars.githubusercontent.com/u/187192562?v=4&amp;s=480"
+            alt="Foto de perfil de kelvenapk no GitHub"
+            width="480"
+            height="480"
+            fetchpriority="high"
+            decoding="async"
+            referrerpolicy="no-referrer"
+          />
+        </div>
+        <figcaption>
+          <span>@kelvenapk</span>
+        </figcaption>
+      </figure>
+    </section>
+    <div class="quote enter">
+      <div class="quote-content">
+        <p id="quote-text" class="quote-text">
+          I create what I can't explain
+        </p>
+      </div>
+      <span class="quote-progress" aria-hidden="true">
+        <i></i>
+      </span>
+    </div>
+    <section id="links" class="section" data-reveal>
+      <div class="section-heading">
+        <div>
+          <h2>Meus links</h2>
+        </div>
+      </div>
+      <div class="grid">
+        <a
+          class="surface social"
+          href="https://www.instagram.com/kelvenapk/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="glyph">
+            <svg class="ico" aria-hidden="true">
+              <use href="#i-instagram" />
+            </svg>
+          </span>
+          <span class="social-copy">
+            <strong>Instagram pessoal</strong>
+            <small>@kelvenapk · dia a dia e projetos</small>
+          </span>
+          <svg class="ico external" aria-hidden="true">
+            <use href="#i-arrow" />
+          </svg>
+        </a>
+        <a
+          class="surface social"
+          href="https://www.instagram.com/_kelvenapk/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="glyph">
+            <svg class="ico" aria-hidden="true">
+              <use href="#i-instagram" />
+            </svg>
+          </span>
+          <span class="social-copy">
+            <strong>Instagram criativo</strong>
+            <small>@_kelvenapk · edits e trabalhos visuais</small>
+          </span>
+          <svg class="ico external" aria-hidden="true">
+            <use href="#i-arrow" />
+          </svg>
+        </a>
+        <a
+          class="surface social"
+          href="https://github.com/kelvenapk"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="glyph">
+            <svg class="ico" aria-hidden="true">
+              <use href="#i-github" />
+            </svg>
+          </span>
+          <span class="social-copy">
+            <strong>GitHub</strong>
+            <small>Repositórios e experimentos</small>
+          </span>
+          <svg class="ico external" aria-hidden="true">
+            <use href="#i-arrow" />
+          </svg>
+        </a>
+        <a
+          class="surface social"
+          href="https://github.com/KT-TWEAKS"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="glyph">
+            <svg class="ico" aria-hidden="true">
+              <use href="#i-code" />
+            </svg>
+          </span>
+          <span class="social-copy">
+            <strong>KT TWEAKS</strong>
+            <small>Organização de desenvolvimento</small>
+          </span>
+          <svg class="ico external" aria-hidden="true">
+            <use href="#i-arrow" />
+          </svg>
+        </a>
+      </div>
+    </section>
+    <section id="sobre" class="section" data-reveal>
+      <div class="section-heading">
+        <div>
+          <h2>Sobre mim</h2>
+        </div>
+      </div>
+      <article class="surface about">
+        <p>
+          Gosto de criar ferramentas, trabalhar com interfaces e experimentar novas formas de apresentar
+          ideias. Desenvolvo projetos voltados à otimização do Windows e também produzo edits e trabalhos de
+          web design.
+        </p>
+        <div class="skills" aria-label="Áreas de interesse">
+          <span class="skill">Desenvolvimento</span>
+          <span class="skill">Web design</span>
+          <span class="skill">Edição de vídeo</span>
+          <span class="skill">Motion design</span>
+        </div>
+      </article>
+    </section>
+    <section id="projetos" class="section" data-reveal>
+      <div class="section-heading">
+        <div>
+          <h2>Projetos</h2>
+        </div>
+      </div>
+      <div class="grid">
+        <a
+          class="surface project"
+          href="https://github.com/KT-TWEAKS"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <div class="project-top">
+            <span class="glyph">
+              <svg class="ico" aria-hidden="true">
+                <use href="#i-code" />
+              </svg>
+            </span>
+            <svg class="ico external" aria-hidden="true">
+              <use href="#i-arrow" />
+            </svg>
+          </div>
+          <h3>KT TWEAKS</h3>
+          <p>Projetos e ferramentas de otimização do Windows, reunidos na organização do GitHub.</p>
+          <span class="micro">Organização / GitHub</span>
+        </a>
+        <a
+          class="surface project"
+          href="https://github.com/kelvenapk?tab=repositories"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <div class="project-top">
+            <span class="glyph">
+              <svg class="ico" aria-hidden="true">
+                <use href="#i-github" />
+              </svg>
+            </span>
+            <svg class="ico external" aria-hidden="true">
+              <use href="#i-arrow" />
+            </svg>
+          </div>
+          <h3>Repositórios pessoais</h3>
+          <p>Meus outros projetos, código e experimentos de desenvolvimento.</p>
+          <span class="micro">Repositórios / GitHub</span>
+        </a>
+      </div>
+    </section>
+    <MusicWidget />
+    <section id="edits" class="section" data-reveal>
+      <div class="section-heading">
+        <div>
+          <h2>Edits & motion</h2>
+        </div>
+        <span class="section-aside">@_kelvenapk</span>
+      </div>
+      <article class="surface work">
+        <div class="work-copy">
+          <h3>Meu trabalho criativo</h3>
+          <p>
+            Edits e experiências visuais que publico na minha conta criativa, muitas vezes em colaboração com
+            o perfil pessoal.
+          </p>
+          <a
+            class="button"
+            href="https://www.instagram.com/_kelvenapk/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ver minhas edits{' '}
+            <svg class="ico" aria-hidden="true">
+              <use href="#i-arrow" />
+            </svg>
+          </a>
+        </div>
+        <div class="work-media" id="work-media">
+          <div class="media-fallback">
+            <svg class="ico" aria-hidden="true">
+              <use href="#i-film" />
+            </svg>
+            <p>Edits disponíveis no Instagram.</p>
+          </div>
+          <video
+            id="edit-video"
+            muted
+            loop
+            playsinline
+            autoplay
+            preload="none"
+            disablepictureinpicture
+            disableRemotePlayback
+            aria-hidden="true"
+            tabindex="-1"
+          ></video>
+        </div>
+      </article>
+    </section>
+  </main>
+  <footer class="footer wrap" data-reveal>
+    <div class="signature-lockup">
+      <svg
+        class="creator-signature"
+        viewBox="0 0 354 105"
+        role="img"
+        aria-label="Assinatura gráfica kelvenapk"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path
+          class="sign-main"
+          pathLength="1"
+          d="M12 63 C23 54 37 36 44 15 C48 3 42 3 37 13 C27 32 24 54 22 73 C32 60 42 45 51 43 C54 43 54 46 49 50 L35 59 C39 62 45 75 52 70 C60 66 69 54 67 49 C64 43 56 52 55 61 C53 73 64 74 75 62 C85 49 97 20 96 13 C94 2 84 24 80 40 C75 56 73 72 81 72 C89 71 96 55 102 49 C100 60 98 70 104 71 C112 72 120 54 122 46 C123 41 118 46 118 51 C117 57 123 61 130 57 C138 53 143 46 145 49 C148 56 133 63 130 60 C126 71 137 77 149 65 C156 58 160 46 164 45 L159 70 C170 51 177 43 182 49 C188 56 175 74 185 71 C193 69 201 49 211 47 C219 44 222 50 219 58 C216 67 208 76 202 70 C195 63 205 48 215 48 M220 48 C216 61 216 75 226 70 C234 64 241 49 244 44 C243 55 230 94 229 96 C228 99 233 78 240 61 C248 45 260 45 261 54 C262 63 253 75 245 70 C251 74 262 70 270 61 C283 43 293 20 291 13 C288 3 279 22 274 40 L266 72 C275 59 287 43 293 43 C301 45 281 56 279 58 C286 65 287 75 296 70 C303 66 309 60 315 54"
+        />
+        <path class="sign-swash" pathLength="1" d="M23 84 C86 92 184 79 270 80 C301 80 326 83 342 79" />
+        <path class="sign-tip" pathLength="1" d="M299 62 C312 51 330 44 342 45" />
+      </svg>
+      <span class="signature-caption" lang="en">
+        Designed to feel different
+      </span>
+    </div>
+    <div class="footer-bottom">
+      <span>
+        © <span id="year">2026</span> kelvenapk
+      </span>
+      <div class="footer-links">
+        <a href="./portfolio.html">Portfólio completo</a>
+        <a href="./privacy.html" id="privacy-open" class="text-button">
+          Privacidade
+        </a>
+        <a href="#inicio">
+          Voltar ao topo{' '}
+          <svg class="ico" aria-hidden="true">
+            <use href="#i-up" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+  <PrivacyDialog />
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="../scripts/site.ts"></script>
+</BaseLayout>

@@ -1,0 +1,39 @@
+{
+  "name": "kelvenapk-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --check .",
+    "format:write": "prettier --write .",
+    "test": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "validate:csp": "node scripts/validate-csp.mjs",
+    "validate:site": "node scripts/validate-site.mjs",
+    "validate": "npm run format && npm run lint && npm run check && npm run test && npm run build && npm run validate:csp && npm run validate:site && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.2",
+    "@types/node": "26.6.11",
+    "@vitest/coverage-v8": "5.1.2",
+    "astro": "7.4.14",
+    "eslint": "10.16.0",
+    "eslint-plugin-astro": "3.2.3",
+    "prettier": "3.10.1",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,53 @@
+<section id="musica" class="section" data-reveal>
+  <div class="section-heading">
+    <div>
+      <h2>Em reprodução</h2>
+      <p class="section-intro">Um pouco do que tenho ouvido ultimamente.</p>
+    </div>
+  </div>
+  <article class="surface music-card">
+    <div class="music-copy">
+      <div class="music-kicker">
+        <svg class="spotify-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="11" />
+          <g fill="none" stroke="#101419" stroke-linecap="round">
+            <path d="M5.4 9c4.5-1.6 9.7-1 13.3 1.4" stroke-width="1.8" />
+            <path d="M6.5 12.4c3.7-1.2 7.6-.7 10.7 1.3" stroke-width="1.6" />
+            <path d="M7.5 15.4c2.8-.9 5.8-.5 8.2 1" stroke-width="1.4" />
+          </g>
+        </svg>
+        <span>Spotify · Recent activity</span>
+      </div>
+      <h3>Music in the background</h3>
+      <p>Últimas faixas registradas no meu perfil. A atividade é atualizada pelo serviço do widget.</p>
+      <a
+        class="button"
+        href="https://open.spotify.com/user/313lbecg6lhpc7lpuk7m3tesnwxi"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Meu Spotify{' '}
+        <svg class="ico" aria-hidden="true">
+          <use href="#i-arrow" />
+        </svg>
+      </a>
+      <p class="music-status" id="music-status" aria-live="polite"></p>
+    </div>
+    <div class="music-widget" id="music-widget">
+      <img
+        id="spotify-recent"
+        src="https://spotify-recently-played.jeffreyca.workers.dev/svg?user=313lbecg6lhpc7lpuk7m3tesnwxi&amp;theme=dracula&amp;count=3&amp;art=1&amp;header=1&amp;logo=1&amp;profile=header&amp;username=display&amp;avatar=1&amp;time=1&amp;progress=1"
+        alt="Atividade recente de kelvenapk no Spotify"
+        loading="lazy"
+        decoding="async"
+        referrerpolicy="no-referrer"
+      />
+      <span class="music-fallback" id="music-fallback" hidden>
+        Atividade musical temporariamente indisponível. Você pode abrir meu perfil no Spotify.
+      </span>
+    </div>
+  </article>
+  <p class="music-note">
+    Widget externo · pode apresentar dados em cache · <a href="./privacy.html#spotify">Privacidade</a>
+  </p>
+</section>

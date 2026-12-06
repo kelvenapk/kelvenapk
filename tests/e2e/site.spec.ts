@@ -41,6 +41,31 @@ for (const route of publicPages) {
   });
 }
 
+for (const [route, mobileSize, desktopSize] of [
+  ['index.html', 336, 256],
+  ['portfolio.html', 224, 224],
+] as const) {
+  test(`${route} picks a profile image that fits the display`, async ({ page, isMobile }) => {
+    const requests: number[] = [];
+    await page.route('https://avatars.githubusercontent.com/u/187192562?**', (route) => {
+      const size = Number(new URL(route.request().url()).searchParams.get('s'));
+      requests.push(size);
+      return route.fulfill({
+        contentType: 'image/svg+xml',
+        body: `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"/>`,
+      });
+    });
+    await page.goto(route);
+    const avatar = page.locator('#avatar');
+    await expect(avatar).toBeVisible();
+    await expect
+      .poll(() => avatar.evaluate((image: HTMLImageElement) => image.naturalWidth))
+      .toBeGreaterThan(0);
+    const expected = isMobile ? mobileSize : desktopSize;
+    expect(requests).toEqual([expected]);
+  });
+}
+
 test('interactive pages keep motion enabled by default and allow pausing', async ({ page }) => {
   await page.goto('index.html');
   const motion = page.locator('#motion');

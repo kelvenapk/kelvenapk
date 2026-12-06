@@ -33,13 +33,25 @@ for (const name of htmlFiles) {
   for (const directive of requiredDirectives) {
     if (!directives.includes(directive)) throw new Error(`${name}: invalid CSP directive ${directive}`);
   }
-  const imageDirective = directives.find((directive) => directive.startsWith('img-src '))?.split(/\s+/);
-  if (Boolean(imageDirective?.includes("'self'")) !== (name === 'portfolio.html')) {
-    throw new Error(`${name}: unexpected same-origin image permissions`);
-  }
   const localOnly = name === 'privacy.html' || name === '404.html';
-  if (localOnly && (!directives.includes('img-src data:') || !directives.includes("media-src 'none'"))) {
-    throw new Error(`${name}: unnecessary external media permissions`);
+  const expectedImages = [
+    'img-src',
+    'data:',
+    ...(name === 'portfolio.html' ? ["'self'"] : []),
+    ...(localOnly
+      ? []
+      : ['https://avatars.githubusercontent.com', 'https://spotify-recently-played.jeffreyca.workers.dev']),
+    ...(name === 'portfolio.html' ? ['https://skillicons.dev', 'https://github.githubassets.com'] : []),
+  ].join(' ');
+  if (!directives.includes(expectedImages)) throw new Error(`${name}: unexpected image permissions`);
+  if (!directives.includes(localOnly ? "media-src 'none'" : "media-src 'self'")) {
+    throw new Error(`${name}: unexpected media permissions`);
+  }
+  if (directives.length !== requiredDirectives.length + 3) {
+    throw new Error(`${name}: unexpected CSP directive`);
+  }
+  if (!source.includes('<meta name="referrer" content="no-referrer">')) {
+    throw new Error(`${name}: missing referrer policy`);
   }
   const inlineScripts = source.match(/<script(?![^>]*\ssrc=)[^>]*>/gi) ?? [];
   if (inlineScripts.length > 0) throw new Error(`${name}: inline script is not allowed`);

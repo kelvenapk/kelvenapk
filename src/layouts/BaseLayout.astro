@@ -33,11 +33,9 @@ const csp = [
     ...(localImages ? ["'self'"] : []),
     ...(externalMedia
       ? [
-          'https://github.com',
           'https://avatars.githubusercontent.com',
           'https://spotify-recently-played.jeffreyca.workers.dev',
-          'https://skillicons.dev',
-          'https://github.githubassets.com',
+          ...(localImages ? ['https://skillicons.dev', 'https://github.githubassets.com'] : []),
         ]
       : []),
   ].join(' '),

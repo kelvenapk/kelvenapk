@@ -50,7 +50,7 @@ function scheduleQuotes(): void {
 
 function syncVideo(): void {
   if (!videoReady || motionOff || document.hidden || !videoVisible) {
-    video.pause();
+    if (!video.paused) video.pause();
     return;
   }
   video.muted = true;
@@ -66,6 +66,7 @@ function loadVideoOnce(): void {
 }
 
 function setupVideo(): void {
+  if (!SITE.videoUrl) return;
   video.muted = true;
   video.defaultMuted = true;
   video.controls = false;
@@ -86,7 +87,7 @@ function setupVideo(): void {
     if (!video.muted) video.muted = true;
   });
 
-  if (SITE.videoUrl && 'IntersectionObserver' in window) {
+  if ('IntersectionObserver' in window) {
     const loader = new IntersectionObserver(
       (entries) => {
         if (!entries.some((entry) => entry.isIntersecting)) return;
@@ -214,20 +215,20 @@ function setupScrollState(): void {
   for (const button of filters) {
     button.addEventListener('click', () => {
       const filter = button.dataset.filter;
-      let count = 0;
+      const visibleCards: HTMLElement[] = [];
       for (const candidate of filters) candidate.setAttribute('aria-pressed', String(candidate === button));
       for (const card of cases) {
         const visible = filter === 'all' || card.dataset.category === filter;
         card.hidden = !visible;
-        if (!visible) continue;
-        count += 1;
-        if (!motionOff) {
-          card.classList.remove('case-enter');
-          card.getBoundingClientRect();
-          card.classList.add('case-enter');
-        }
+        if (visible) visibleCards.push(card);
       }
-      if (status) status.textContent = `${count} projetos exibidos`;
+      if (!motionOff && visibleCards.length > 0) {
+        for (const card of visibleCards) card.classList.remove('case-enter');
+        // Flush once so all visible cards can restart the same entrance animation.
+        visibleCards[0]?.getBoundingClientRect();
+        for (const card of visibleCards) card.classList.add('case-enter');
+      }
+      if (status) status.textContent = `${visibleCards.length} projetos exibidos`;
       queueUpdate();
     });
   }

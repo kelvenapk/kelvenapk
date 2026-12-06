@@ -8,6 +8,7 @@ interface Props {
   canonical?: string;
   interactive?: boolean;
   externalMedia?: boolean;
+  localImages?: boolean;
 }
 
 const {
@@ -17,6 +18,7 @@ const {
   canonical,
   interactive = false,
   externalMedia = interactive,
+  localImages = false,
 } = Astro.props;
 const image = 'https://avatars.githubusercontent.com/u/187192562?v=4&s=480';
 const csp = [
@@ -25,9 +27,20 @@ const csp = [
   "script-src-attr 'none'",
   "style-src 'self'",
   "style-src-attr 'unsafe-inline'",
-  externalMedia
-    ? 'img-src data: https://github.com https://avatars.githubusercontent.com https://spotify-recently-played.jeffreyca.workers.dev https://skillicons.dev https://github.githubassets.com'
-    : 'img-src data:',
+  [
+    'img-src',
+    'data:',
+    ...(localImages ? ["'self'"] : []),
+    ...(externalMedia
+      ? [
+          'https://github.com',
+          'https://avatars.githubusercontent.com',
+          'https://spotify-recently-played.jeffreyca.workers.dev',
+          'https://skillicons.dev',
+          'https://github.githubassets.com',
+        ]
+      : []),
+  ].join(' '),
   externalMedia ? "media-src 'self'" : "media-src 'none'",
   "connect-src 'none'",
   "font-src 'none'",

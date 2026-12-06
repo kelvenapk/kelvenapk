@@ -33,6 +33,10 @@ for (const name of htmlFiles) {
   for (const directive of requiredDirectives) {
     if (!directives.includes(directive)) throw new Error(`${name}: invalid CSP directive ${directive}`);
   }
+  const imageDirective = directives.find((directive) => directive.startsWith('img-src '))?.split(/\s+/);
+  if (Boolean(imageDirective?.includes("'self'")) !== (name === 'portfolio.html')) {
+    throw new Error(`${name}: unexpected same-origin image permissions`);
+  }
   const localOnly = name === 'privacy.html' || name === '404.html';
   if (localOnly && (!directives.includes('img-src data:') || !directives.includes("media-src 'none'"))) {
     throw new Error(`${name}: unnecessary external media permissions`);

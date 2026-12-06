@@ -1,0 +1,31 @@
+---
+interface Props {
+  file: string;
+  href: string;
+  label: string;
+  alt: string;
+  width?: number;
+  height?: number;
+  fit?: 'cover' | 'contain';
+}
+
+const { file, href, label, alt, width = 1040, height = 496, fit = 'cover' } = Astro.props;
+const src = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/demos/${file}.webp`;
+---
+
+<a
+  class:list={['case-art', fit === 'contain' && 'case-art-contain']}
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label={label}
+  data-case-demo
+>
+  <img {src} {alt} {width} {height} loading="lazy" decoding="async" />
+  <span class="case-demo-label" aria-hidden="true">
+    Ver demonstração
+    <svg class="ico external" aria-hidden="true">
+      <use href="#i-arrow" />
+    </svg>
+  </span>
+</a>

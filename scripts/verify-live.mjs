@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import process from 'node:process';
 import { setTimeout as delay } from 'node:timers/promises';
 import { URL } from 'node:url';
@@ -22,6 +23,10 @@ async function get(url) {
   return response;
 }
 
+function cspOf(html) {
+  return html.match(/<meta[^>]+http-equiv="Content-Security-Policy"[^>]+content="([^"]+)"/i)?.[1];
+}
+
 async function verify() {
   const assets = new Set();
   for (const route of routes) {
@@ -33,7 +38,18 @@ async function verify() {
     }
     const canonical = html.match(/<link rel="canonical" href="([^"]+)"/i)?.[1];
     if (canonical !== url.href) throw new Error(`${url}: invalid canonical`);
-    if (!html.includes('Content-Security-Policy')) throw new Error(`${url}: missing CSP`);
+    const csp = cspOf(html);
+    if (!csp) throw new Error(`${url}: missing CSP`);
+    if (!html.includes('<meta name="referrer" content="no-referrer">')) {
+      throw new Error(`${url}: missing referrer policy`);
+    }
+    if (!response.headers.get('strict-transport-security')?.match(/\bmax-age=[1-9]\d*/i)) {
+      throw new Error(`${url}: missing active HTTPS enforcement (HSTS)`);
+    }
+    if (process.argv.includes('--compare-build')) {
+      const built = await readFile(new URL(`../dist/${route.path || 'index.html'}`, import.meta.url), 'utf8');
+      if (csp !== cspOf(built)) throw new Error(`${url}: published CSP differs from the build`);
+    }
     const scripts = [...html.matchAll(/<script[^>]+src="([^"]+)"/gi)];
     const hasScripts = scripts.length > 0;
     if (route.interactive !== hasScripts) throw new Error(`${url}: unexpected scripts`);

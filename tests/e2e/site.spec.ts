@@ -78,6 +78,32 @@ test('interactive pages keep motion enabled by default and allow pausing', async
   await expect(page.locator('body')).toHaveClass(/motion-off/);
 });
 
+test('project cards use real local previews with links to the official sites', async ({ page }) => {
+  await page.goto('portfolio.html');
+  const demos = page.locator('[data-case-demo]');
+  const expected = [
+    ['kt-wirzade-app', 'https://kt-wirzade-site.vercel.app/'],
+    ['kt-game-booster', 'https://kt-game-booster.vercel.app/'],
+    ['kt-apbx', 'https://kt-tweaks-apbx.vercel.app/#catalogo'],
+    ['kt-wirzade-site', 'https://kt-wirzade-site.vercel.app/'],
+  ] as const;
+  await expect(demos).toHaveCount(expected.length);
+  for (const [index, [asset, url]] of expected.entries()) {
+    const demo = demos.nth(index);
+    await expect(demo).toHaveAttribute('href', url);
+    await expect(demo).toHaveAttribute('rel', 'noopener noreferrer');
+    const thumbnail = demo.locator('img');
+    await expect(thumbnail).toHaveAttribute('src', `/kelvenapk/demos/${asset}.webp`);
+    await expect(thumbnail).toHaveAttribute('loading', 'lazy');
+    await thumbnail.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => thumbnail.evaluate((image: HTMLImageElement) => image.naturalWidth))
+      .toBeGreaterThan(0);
+  }
+  await page.goto('index.html');
+  await expect(page.locator('[data-case-demo]')).toHaveCount(0);
+});
+
 test('project filters preserve the portfolio interaction', async ({ page }) => {
   await page.goto('portfolio.html');
   await page.getByRole('button', { name: 'Web', exact: true }).click();

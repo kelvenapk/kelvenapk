@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CaseDemo from '../components/CaseDemo.astro';
 import IconSprite from '../components/IconSprite.astro';
 import AmbientBackground from '../components/AmbientBackground.astro';
 import MusicWidget from '../components/MusicWidget.astro';
@@ -163,43 +164,15 @@ import '../styles/pages/portfolio.css';
       </div>
       <div class="case-grid">
         <article class="surface case" data-category="desktop">
-          <div class="case-art wirzade" aria-hidden="true">
-            <div class="mock-window">
-              <div class="mock-top">
-                <i></i>
-                <i></i>
-                <i></i>
-                <span>PLAYBOOK ENGINE</span>
-              </div>
-              <div class="mock-main">
-                <div class="mock-sidebar">
-                  <b>KT</b>
-                  <span></span>
-                  <span></span>
-                  <span></span>
-                </div>
-                <div class="mock-panel">
-                  <strong>Configure your system</strong>
-                  <div class="mock-row">
-                    <span>Playbook</span>
-                    <i></i>
-                  </div>
-                  <div class="mock-row">
-                    <span>Options</span>
-                    <i></i>
-                  </div>
-                  <div class="mock-row">
-                    <span>Review</span>
-                    <i></i>
-                  </div>
-                  <div class="mock-bar">
-                    <i></i>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <span class="art-caption">Ilustração conceitual</span>
-          </div>
+          <CaseDemo
+            file="kt-wirzade-app"
+            href="https://kt-wirzade-site.vercel.app/"
+            label="Ver demonstração do KT WIRZADE"
+            alt="Captura real do aplicativo KT WIRZADE com a lista de playbooks."
+            width={802}
+            height={540}
+            fit="contain"
+          />
           <div class="case-body">
             <span class="case-type">Windows / Desktop & CLI</span>
             <h3>KT WIRZADE</h3>
@@ -241,35 +214,12 @@ import '../styles/pages/portfolio.css';
           </div>
         </article>
         <article class="surface case" data-category="desktop">
-          <div class="case-art booster" aria-hidden="true">
-            <div class="mock-window">
-              <div class="mock-top">
-                <i></i>
-                <i></i>
-                <i></i>
-                <span>SESSION PROFILE</span>
-              </div>
-              <div class="mock-panel boost">
-                <div class="mock-status">
-                  <b>Session</b>
-                  <span>PROFILE</span>
-                </div>
-                <svg viewBox="0 0 260 70" aria-hidden="true">
-                  <path
-                    d="M0 60 20 57 40 60 60 31 80 35 100 24 120 42 140 20 160 29 180 14 200 26 220 18 240 22 260 9"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  />
-                </svg>
-                <div class="mock-row">
-                  <span>Apply</span>
-                  <span>Restore</span>
-                </div>
-              </div>
-            </div>
-            <span class="art-caption">Ilustração conceitual</span>
-          </div>
+          <CaseDemo
+            file="kt-game-booster"
+            href="https://kt-game-booster.vercel.app/"
+            label="Ver demonstração do KT Game Booster"
+            alt="Captura real do site KT Game Booster com o painel que apresenta o fluxo do aplicativo."
+          />
           <div class="case-body">
             <span class="case-type">Windows / Performance</span>
             <h3>KT Game Booster</h3>
@@ -310,37 +260,12 @@ import '../styles/pages/portfolio.css';
           </div>
         </article>
         <article class="surface case" data-category="web">
-          <div class="case-art catalog" aria-hidden="true">
-            <div class="mock-window">
-              <div class="mock-top">
-                <i></i>
-                <i></i>
-                <i></i>
-                <span>APBX CATALOG</span>
-              </div>
-              <div class="mock-panel">
-                <strong>Playbooks</strong>
-                <div class="mock-catalog">
-                  <div>
-                    <b>APBX</b>
-                    <span>Version</span>
-                  </div>
-                  <div>
-                    <b>SHA-256</b>
-                    <span>Integrity</span>
-                  </div>
-                  <div>
-                    <b>Release</b>
-                    <span>Distribution</span>
-                  </div>
-                </div>
-                <div class="mock-bar">
-                  <i></i>
-                </div>
-              </div>
-            </div>
-            <span class="art-caption">Ilustração conceitual</span>
-          </div>
+          <CaseDemo
+            file="kt-apbx"
+            href="https://kt-tweaks-apbx.vercel.app/#catalogo"
+            label="Ver demonstração do KT APBX"
+            alt="Captura real do catálogo KT APBX com busca, filtros e playbooks publicados."
+          />
           <div class="case-body">
             <span class="case-type">Web / Catálogo</span>
             <h3>KT TWEAKS APBX</h3>
@@ -381,34 +306,12 @@ import '../styles/pages/portfolio.css';
           </div>
         </article>
         <article class="surface case" data-category="web">
-          <div class="case-art docs" aria-hidden="true">
-            <div class="mock-window">
-              <div class="mock-top">
-                <i></i>
-                <i></i>
-                <i></i>
-                <span>DOCUMENTATION</span>
-              </div>
-              <div class="mock-main">
-                <div class="mock-sidebar">
-                  <b>Docs</b>
-                  <span></span>
-                  <span></span>
-                  <span></span>
-                </div>
-                <div class="mock-panel">
-                  <strong>Getting started</strong>
-                  <div class="mock-lines">
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                  </div>
-                  <div class="mock-note">Security · Rollback</div>
-                </div>
-              </div>
-            </div>
-            <span class="art-caption">Ilustração conceitual</span>
-          </div>
+          <CaseDemo
+            file="kt-wirzade-site"
+            href="https://kt-wirzade-site.vercel.app/"
+            label="Ver demonstração do site KT WIRZADE"
+            alt="Captura real da abertura do site oficial do KT WIRZADE."
+          />
           <div class="case-body">
             <span class="case-type">Web / Documentação</span>
             <h3>KT WIRZADE Site</h3>

@@ -35,7 +35,7 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Dependency audit
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: npm audit --audit-level=high
+        run: npm audit --audit-level=moderate
       - name: Format check
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run format
